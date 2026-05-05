@@ -1,22 +1,27 @@
 ---
 name: compact-manager
-description: Use when user types /cm, /cm quick, /cm newsession, /cm auto, /cm status, /cm learn, /cm lessons, or /cm reset. Also triggers on ⚡ [compact-monitor] or 📋 [compact-manager] signals in context.
+description: Use when user types /compact-manager, /compact-manager status, /compact-manager quick, /compact-manager newsession, /compact-manager auto, /compact-manager learn, /compact-manager lessons, or /compact-manager reset. Shorthand /cm also recognized when typed as plain text in conversation. Also triggers on ⚡ [compact-monitor] or 📋 [compact-manager] signals in context.
 ---
 
 # compact-manager
 
 ## Commandes
 
-| Commande | Effet |
-|----------|-------|
-| `/cm` | Compact complet + mise à jour mémoire |
-| `/cm quick` | Aperçu du snapshot sans sauvegarde (vérification avant commit) |
-| `/cm newsession` | Ouvre une nouvelle session dans le même répertoire |
-| `/cm auto` | Toggle auto-compact enabled/disabled (projet courant) |
-| `/cm lessons` | Affiche toutes les lessons actives |
-| `/cm learn` | Déclare une règle → lesson C immédiatement |
-| `/cm status` | Affiche config, métriques et aperçu du snapshot |
-| `/cm reset` | Réinitialise prefs projet (garde global) |
+Slash command Claude Code : `/compact-manager [sous-commande]`
+Alias dans la conversation : `/cm [sous-commande]`
+
+| Slash command | Alias | Effet |
+|---------------|-------|-------|
+| `/compact-manager` | `/cm` | Compact complet + mise à jour mémoire |
+| `/compact-manager quick` | `/cm quick` | Aperçu du snapshot sans sauvegarde |
+| `/compact-manager newsession` | `/cm newsession` | Ouvre une nouvelle session dans le même répertoire |
+| `/compact-manager auto` | `/cm auto` | Toggle auto-compact enabled/disabled (projet courant) |
+| `/compact-manager lessons` | `/cm lessons` | Affiche toutes les lessons actives |
+| `/compact-manager learn` | `/cm learn` | Déclare une règle → lesson C immédiatement |
+| `/compact-manager status` | `/cm status` | Affiche config, métriques et aperçu du snapshot |
+| `/compact-manager reset` | `/cm reset` | Réinitialise prefs projet (garde global) |
+
+> **Note technique** : `/compact` est une commande built-in de Claude Code (compacte la conversation). `/cm` n'est pas reconnu comme slash command. La seule invocation slash valide est `/compact-manager`.
 
 ---
 
@@ -25,7 +30,7 @@ description: Use when user types /cm, /cm quick, /cm newsession, /cm auto, /cm s
 ### 📋 [compact-manager] — Restauration de contexte
 Injecté au premier message d'une session si `.claude/compact-latest.md` existe.
 → Intégrer le snapshot silencieusement comme contexte.
-→ À la **fin** de ta première réponse de la session, ajouter discrètement : `_(📋 contexte précédent restauré — /cm status pour voir)_`
+→ À la **fin** de ta première réponse de la session, ajouter discrètement : `_(📋 contexte précédent restauré — /compact-manager status pour voir)_`
 → Ne l'afficher qu'une seule fois, jamais aux messages suivants.
 
 ### ⚡ [compact-monitor] — Seuil atteint
@@ -43,7 +48,7 @@ Injecté au premier message d'une session si `.claude/compact-latest.md` existe.
 - Explications de concepts qui existent dans la doc publique
 - Reformulations du même point
 - Métadiscours conversationnel ("je vais d'abord…", "on va structurer…")
-- Snapshots /cm précédents visibles dans la conversation
+- Snapshots /compact-manager précédents visibles dans la conversation
 - Blocs de code identiques répétés (garder le dernier uniquement)
 
 ## RÈGLES KEEP — hardcodées, toujours
@@ -111,7 +116,7 @@ Cette liste alimente la correction loop (étape 5).
   - `KEEP` — toujours conserver ce type de contenu
   - `COMPRESS` — inclure en 1 ligne max, facts essentiels uniquement
   - `STYLE` — ajouter une section supplémentaire au snapshot (voir ci-dessous)
-- **conf** : `CORE` (pré-seedé, immuable) | `C` (créé par `/cm learn`)
+- **conf** : `CORE` (pré-seedé, immuable) | `C` (créé par `/compact-manager learn`)
 
 ### Catégorie STYLE — application concrète
 
@@ -132,7 +137,7 @@ Exemple :
 ### Règle fondamentale
 
 Le compact **applique** les lessons, il ne les modifie **jamais** automatiquement.
-Seul `/cm learn` crée ou modifie une lesson.
+Seul `/compact-manager learn` crée ou modifie une lesson.
 
 ### Exemples
 
@@ -152,7 +157,7 @@ Seul `/cm learn` crée ou modifie une lesson.
 
 ---
 
-## MODE MANUEL — /cm
+## MODE MANUEL — /compact-manager
 
 ### Étape 1 — Chargement
 Lire `~/.claude/compact-global-prefs.md` (CORE + C globaux)
@@ -234,12 +239,12 @@ Si oui :
   2. Identifier la section appropriée (DÉCISIONS / FACTS UNIQUES / EN COURS / etc.)
   3. Insérer l'item dans cette section
   4. **Write tool** sur `.claude/compact-latest.md` avec le contenu mis à jour
-  Puis proposer `/cm learn` pour éviter que cet item soit droppé à l'avenir.
+  Puis proposer `/compact-manager learn` pour éviter que cet item soit droppé à l'avenir.
 
 Si `INCERTAINS_SUPPRIMÉS` est vide : pas de question, le compact était non-ambigu.
 
 Ensuite informer :
-> "Pour vider le contexte, tape `/cm newsession`."
+> "Pour vider le contexte, tape `/compact-manager newsession`."
 
 ---
 
@@ -281,23 +286,23 @@ PREFS     : {pref}
 ---
 ⚡ Auto-compact #{N} · {date} · .claude/compact-latest.md ✓
 Snapshot : ~{longueur ÷ 4} tokens | Générations auto consécutives : {AUTO_COMPACT_GEN}
-{si AUTO_COMPACT_GEN >= 2 : "⚠️ Qualité potentiellement dégradée — /cm manuel recommandé"}
-→ Pour vider le contexte : /cm newsession
+{si AUTO_COMPACT_GEN >= 2 : "⚠️ Qualité potentiellement dégradée — /compact-manager recommandé"}
+→ Pour vider le contexte : /compact-manager newsession
 ```
 
 **Si `.claude/` n'existe pas dans `cwd` : créer le dossier avec Bash tool, puis écrire.**
 
 ---
 
-## /cm quick
+## /compact-manager quick
 
 **But** : Voir ce que le compact produirait, sans rien écrire — pour valider les lessons avant de committer.
 
 Étapes 1–3 du MODE MANUEL uniquement, sans tracking INCERTAINS. Pas de sauvegarde, pas de backup, pas de correction loop.
 Afficher le snapshot généré, puis :
-> "Valider avec `/cm` ou ajuster une lesson avec `/cm learn` avant de committer ?"
+> "Valider avec `/compact-manager` ou ajuster une lesson avec `/compact-manager learn` avant de committer ?"
 
-## /cm newsession
+## /compact-manager newsession
 
 Ouvrir une nouvelle session Claude Code dans le même répertoire.
 
@@ -322,7 +327,7 @@ tmux new-window -c "{cwd}" "bash -l -c claude" || \
 
 Le flag `-l` sur bash charge le profil login (NVM, PATH, etc.).
 
-## /cm learn
+## /compact-manager learn
 
 Demander en une seule question :
 > "Décris la règle, son scope (G/P), sa catégorie (DROP/KEEP/COMPRESS/STYLE), et optionnellement la raison :"
@@ -333,7 +338,7 @@ Créer `[L:{scope}:{cat}:C] {règle} — {date (YYYY-MM-DD)}` + evidence.
 - G → **Read tool** sur `~/.claude/compact-global-prefs.md`, appender la lesson à la fin de la section C, **Write tool** pour réécrire
 - P → Si `.claude/compact-prefs.md` absent : **Write tool** créer avec le template. **Read tool** sur `.claude/compact-prefs.md`, appender la lesson à la fin de la section Lessons Projet, **Write tool** pour réécrire
 
-## /cm lessons
+## /compact-manager lessons
 
 Afficher :
 - Lessons globales CORE (depuis `~/.claude/compact-global-prefs.md`)
@@ -341,16 +346,16 @@ Afficher :
 - Lessons projet C (depuis `.claude/compact-prefs.md`)
 Format : liste lisible avec date et evidence.
 
-## /cm status
+## /compact-manager status
 
 Afficher via Read + Bash tools :
 - Si `.claude/compact-prefs.md` absent : afficher les valeurs par défaut (AUTO_COMPACT: enabled, tout à 0)
 - Sinon : `AUTO_COMPACT`, `COMPACT_COUNT`, `AUTO_COMPACT_GEN`, `LAST_MANUAL_COMPACT`, `COMPACT_THRESHOLD`
-- Si `.claude/compact-latest.md` absent : afficher "Aucun snapshot — tape `/cm` pour en créer un"
+- Si `.claude/compact-latest.md` absent : afficher "Aucun snapshot — tape `/compact-manager` pour en créer un"
 - Sinon : taille en caractères + estimation tokens (chars ÷ 4) via `wc -m "$PWD/.claude/compact-latest.md"`, puis aperçu des 15 premières lignes
 - Avertissement si `AUTO_COMPACT_GEN >= 2` : qualité potentiellement dégradée
 
-## /cm auto
+## /compact-manager auto
 
 1. Si `.claude/compact-prefs.md` absent : valeur actuelle = **enabled** (défaut). Proposer "Désactiver l'auto-compact pour ce projet ?"
 2. Sinon : **Read tool** sur `.claude/compact-prefs.md` → lire `AUTO_COMPACT`, afficher "AUTO_COMPACT est actuellement : **{valeur}**. Basculer vers {inverse} ?"
@@ -359,7 +364,7 @@ Afficher via Read + Bash tools :
    - Si fichier présent → **Read tool**, modifier la ligne `AUTO_COMPACT`, **Write tool** en conservant tout le reste
    Confirmer le nouvel état.
 
-## /cm reset
+## /compact-manager reset
 
 1. Demander confirmation : "Supprimer compact-latest.md, compact-prev.md, compact-prefs.md et le verrou anti-doublon (.compact-session) ?"
 2. Si oui : supprimer via Bash tool :
