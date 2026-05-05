@@ -143,7 +143,7 @@ def load_snapshot(cwd: str) -> tuple[str | None, float | None]:
             content = content[:MAX_SNAPSHOT_CHARS].rstrip()
             content += (
                 "\n\n⚠️ Snapshot tronqué (>1500 tokens) — "
-                "tape `/compact` pour régénérer un snapshot complet."
+                "tape `/cm` pour régénérer un snapshot complet."
             )
         return content, age_days
     except Exception:
@@ -204,7 +204,7 @@ def main():
                 staleness = (
                     f"\n\n⚠️ Ce snapshot date de {int(age_days)} jours "
                     f"(seuil : {stale_days}j) — peut être obsolète. "
-                    "Tape `/compact` pour le rafraîchir."
+                    "Tape `/cm` pour le rafraîchir."
                 )
             messages.append(
                 "📋 [compact-manager] Contexte session précédente restauré "
@@ -223,7 +223,7 @@ def main():
                 f"⚡ [compact-monitor] Conversation à {pct_display}% "
                 f"({conversation:,} / {available:,} tokens disponibles) — "
                 f"seuil {int(threshold * 100)}% atteint. "
-                "RÉPONDS D'ABORD à l'utilisateur, puis exécute /compact en postfix à la fin de ta réponse."
+                "RÉPONDS D'ABORD à l'utilisateur, puis exécute /cm en postfix à la fin de ta réponse."
             )
             mark_compact_signaled(cwd, transcript_path)
 

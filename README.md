@@ -48,7 +48,7 @@ Claude Code has a limited context window. When a session grows long, important i
 
 - **Semantic, not mechanical**: the compact doesn't cut randomly — it understands what matters
 - **Real continuity**: the snapshot is automatically reloaded in the next session
-- **Progressive learning**: each `/compact learn` refines the filtering rules
+- **Progressive learning**: each `/cm learn` refines the filtering rules
 - **Non-intrusive**: answers the user first, compacts in postfix — zero interruption
 
 ---
@@ -92,7 +92,7 @@ Session A (long, 65%+ reached)
   → ⚡ signal triggered
   → Claude answers the user normally
   → Compact in postfix: snapshot generated + saved
-  → "To clear context: /compact newsession"
+  → "To clear context: /cm newsession"
 
 Session B (new session)
   → First message: hook detects compact-latest.md
@@ -159,7 +159,7 @@ Add the `hooks` section:
 
 **4. Verify the installation**
 
-Start Claude Code and type `/compact status` to see the current state.
+Start Claude Code and type `/cm status` to see the current state.
 
 ### Automatic installation (script)
 
@@ -212,7 +212,7 @@ Lessons that apply to **all** projects. Do not delete the CORE lessons.
 
 ## Commands
 
-### `/compact` — Full compact
+### `/cm` — Full compact
 
 The most thorough compact. Filters the conversation, generates a structured snapshot, saves everything, and proposes a correction loop on ambiguous items.
 
@@ -225,25 +225,25 @@ The most thorough compact. Filters the conversation, generates a structured snap
 6. Saves the new snapshot
 7. Updates counters in `compact-prefs.md`
 8. Correction loop: asks for confirmation on the 1-5 most ambiguous items
-9. Proposes `/compact newsession` to clear the context
+9. Proposes `/cm newsession` to clear the context
 
 **When to use:** Manually when you want maximum quality compaction with review.
 
 ---
 
-### `/compact quick` — Preview without saving
+### `/cm quick` — Preview without saving
 
-Simulates what `/compact` would produce without writing anything. Useful for validating lessons before committing a real compact.
+Simulates what `/cm` would produce without writing anything. Useful for validating lessons before committing a real compact.
 
 ```
-> "Validate with `/compact` or adjust a lesson with `/compact learn` before committing?"
+> "Validate with `/cm` or adjust a lesson with `/cm learn` before committing?"
 ```
 
-**When to use:** Before a `/compact` to verify the filtering is correct.
+**When to use:** Before a `/cm` to verify the filtering is correct.
 
 ---
 
-### `/compact newsession` — New session
+### `/cm newsession` — New session
 
 Opens a new tab/window with Claude Code in the same directory. The snapshot will be automatically loaded on the first message of the new session.
 
@@ -256,7 +256,7 @@ Opens a new tab/window with Claude Code in the same directory. The snapshot will
 
 ---
 
-### `/compact auto` — Toggle auto-compact
+### `/cm auto` — Toggle auto-compact
 
 Enables or disables automatic compaction for the current project. Displays the current state before toggling.
 
@@ -268,7 +268,7 @@ AUTO_COMPACT is currently: enabled. Disable?
 
 ---
 
-### `/compact learn` — Create a lesson
+### `/cm learn` — Create a lesson
 
 Adds a permanent filtering rule. Asks in a single question:
 
@@ -293,16 +293,16 @@ Result created in `compact-prefs.md`:
 
 ---
 
-### `/compact lessons` — Display active lessons
+### `/cm lessons` — Display active lessons
 
 Lists all lessons that apply to the current context:
 - Global CORE lessons (pre-seeded, immutable)
-- Global C lessons (created by `/compact learn`)
+- Global C lessons (created by `/cm learn`)
 - Project C lessons
 
 ---
 
-### `/compact status` — System state
+### `/cm status` — System state
 
 Displays the full state:
 - Configuration (AUTO_COMPACT, COMPACT_COUNT, AUTO_COMPACT_GEN, LAST_MANUAL_COMPACT, thresholds)
@@ -312,7 +312,7 @@ Displays the full state:
 
 ---
 
-### `/compact reset` — Project reset
+### `/cm reset` — Project reset
 
 Deletes all project configuration files:
 - `compact-latest.md` (current snapshot)
@@ -334,7 +334,7 @@ The Python hook injects signals into Claude's context via `systemMessage`. These
 
 **Behavior:** Claude silently integrates the snapshot as working context. At the end of its first reply, it discreetly adds:
 ```
-_(📋 previous context restored — /compact status to see)_
+_(📋 previous context restored — /cm status to see)_
 ```
 
 **This signal only appears once per session.**
@@ -347,7 +347,7 @@ _(📋 previous context restored — /compact status to see)_
 1. Claude answers the user's question normally first
 2. At the end of its reply, executes AUTO MODE in postfix
 
-**Important:** The ⚡ signal can only trigger once per session (`.compact-session` lock). If you do `/compact reset`, the lock is deleted and the signal can trigger again.
+**Important:** The ⚡ signal can only trigger once per session (`.compact-session` lock). If you do `/cm reset`, the lock is deleted and the signal can trigger again.
 
 ---
 
@@ -422,7 +422,7 @@ DEFAULT if still uncertain                       : KEEP
 | | `COMPRESS` | Include in 1 line max, essential facts only |
 | | `STYLE` | Add an extra section to the snapshot |
 | `conf` | `CORE` | Pre-seeded, immutable (do not delete) |
-| | `C` | Created by the user via `/compact learn` |
+| | `C` | Created by the user via `/cm learn` |
 
 ### Lesson types
 
@@ -453,7 +453,7 @@ DEFAULT if still uncertain                       : KEEP
 ### Fundamental rule
 
 > The compact **applies** lessons — it **never** modifies them automatically.
-> Only `/compact learn` creates or modifies a lesson.
+> Only `/cm learn` creates or modifies a lesson.
 
 ---
 
@@ -568,7 +568,7 @@ compact-prev.md (backup)         │
 **Key points:**
 - The snapshot is loaded **silently** — the user doesn't need to do anything
 - The `_(📋 restored)_` note only appears once
-- `/compact status` shows exactly what was loaded
+- `/cm status` shows exactly what was loaded
 - If the snapshot is stale (> `COMPACT_STALE_DAYS`), a warning is displayed
 
 ---
@@ -590,7 +590,7 @@ python3 ~/.claude/scripts/compact-monitor.py <<< '{}'
 
 **Check 3 — AUTO_COMPACT enabled?**
 ```
-/compact status
+/cm status
 ```
 Verify `AUTO_COMPACT: enabled`.
 
@@ -598,7 +598,7 @@ Verify `AUTO_COMPACT: enabled`.
 ```bash
 ls -la .claude/.compact-session
 ```
-If this file exists, the signal has already been sent this session. `/compact reset` removes it.
+If this file exists, the signal has already been sent this session. `/cm reset` removes it.
 
 ---
 
@@ -642,7 +642,7 @@ Means 2 consecutive auto compacts were performed without a manual compact in bet
 
 **Solution:**
 ```
-/compact        # Manual compact to start fresh
+/cm        # Manual compact to start fresh
 ```
 This resets `AUTO_COMPACT_GEN` to 0.
 
@@ -749,7 +749,7 @@ Claude Code dispose d'une fenêtre de contexte limitée. Quand une session devie
 
 - **Semantique, pas mécanique** : le compact ne coupe pas au hasard — il comprend ce qui compte
 - **Continuité réelle** : le snapshot est rechargé automatiquement à la session suivante
-- **Apprentissage progressif** : chaque `/compact learn` affine les règles de filtrage
+- **Apprentissage progressif** : chaque `/cm learn` affine les règles de filtrage
 - **Non-intrusif** : répond d'abord à l'utilisateur, compact en postfix — zéro interruption
 
 ---
@@ -794,7 +794,7 @@ Session A (longue, 65%+ atteint)
   → ⚡ signal déclenché
   → Claude répond à l'utilisateur normalement
   → Compact en postfix : snapshot généré + sauvegardé
-  → "Pour vider le contexte : /compact newsession"
+  → "Pour vider le contexte : /cm newsession"
 
 Session B (nouvelle)
   → Premier message : hook détecte compact-latest.md
@@ -862,7 +862,7 @@ Ajouter la section `hooks` :
 
 **4. Vérifier l'installation**
 
-Taper `/compact status` dans Claude Code pour voir l'état.
+Taper `/cm status` dans Claude Code pour voir l'état.
 
 ### Installation automatique (script)
 
@@ -912,7 +912,7 @@ Lessons qui s'appliquent à **tous** les projets. Ne pas supprimer les lessons C
 
 ## Commandes
 
-### `/compact` — Compact complet
+### `/cm` — Compact complet
 
 **Étapes :**
 1. Charge les lessons globales et projet
@@ -923,17 +923,17 @@ Lessons qui s'appliquent à **tous** les projets. Ne pas supprimer les lessons C
 6. Sauvegarde le nouveau snapshot
 7. Met à jour les compteurs dans `compact-prefs.md`
 8. Correction loop : demande confirmation sur les 1-5 items les plus ambigus
-9. Propose `/compact newsession` pour vider le contexte
+9. Propose `/cm newsession` pour vider le contexte
 
 ---
 
-### `/compact quick` — Aperçu sans sauvegarde
+### `/cm quick` — Aperçu sans sauvegarde
 
-Simule ce que `/compact` produirait sans rien écrire. Utile pour valider les lessons avant de committer un vrai compact.
+Simule ce que `/cm` produirait sans rien écrire. Utile pour valider les lessons avant de committer un vrai compact.
 
 ---
 
-### `/compact newsession` — Nouvelle session
+### `/cm newsession` — Nouvelle session
 
 Ouvre un nouvel onglet/fenêtre avec Claude Code dans le même répertoire.
 
@@ -944,13 +944,13 @@ Ouvre un nouvel onglet/fenêtre avec Claude Code dans le même répertoire.
 
 ---
 
-### `/compact auto` — Toggle auto-compact
+### `/cm auto` — Toggle auto-compact
 
 Active ou désactive le compact automatique pour le projet courant. Affiche l'état actuel avant de toggler.
 
 ---
 
-### `/compact learn` — Créer une lesson
+### `/cm learn` — Créer une lesson
 
 Demande en une seule question :
 
@@ -962,19 +962,19 @@ Demande en une seule question :
 
 ---
 
-### `/compact lessons` — Afficher les lessons actives
+### `/cm lessons` — Afficher les lessons actives
 
 Liste toutes les lessons globales CORE, globales C, et projet C.
 
 ---
 
-### `/compact status` — État du système
+### `/cm status` — État du système
 
 Configuration, taille du snapshot, aperçu des 15 premières lignes, avertissement qualité.
 
 ---
 
-### `/compact reset` — Réinitialisation projet
+### `/cm reset` — Réinitialisation projet
 
 Supprime snapshot, backup, prefs projet et verrou. **Les lessons globales sont conservées.**
 
@@ -988,7 +988,7 @@ Supprime snapshot, backup, prefs projet et verrou. **Les lessons globales sont c
 
 Claude intègre silencieusement le snapshot et ajoute à la fin de sa première réponse :
 ```
-_(📋 contexte précédent restauré — /compact status pour voir)_
+_(📋 contexte précédent restauré — /cm status pour voir)_
 ```
 
 ### ⚡ [compact-monitor] — Seuil atteint
@@ -1065,7 +1065,7 @@ DÉFAUT si encore incertain                       : KEEP
 | | `COMPRESS` | Inclure en 1 ligne max, facts essentiels uniquement |
 | | `STYLE` | Ajouter une section supplémentaire au snapshot |
 | `conf` | `CORE` | Pré-seedé, immuable (ne pas supprimer) |
-| | `C` | Créé par l'utilisateur via `/compact learn` |
+| | `C` | Créé par l'utilisateur via `/cm learn` |
 
 ### Exemples
 
@@ -1086,7 +1086,7 @@ DÉFAUT si encore incertain                       : KEEP
 ### Règle fondamentale
 
 > Le compact **applique** les lessons — il ne les modifie **jamais** automatiquement.
-> Seul `/compact learn` crée ou modifie une lesson.
+> Seul `/cm learn` crée ou modifie une lesson.
 
 ---
 
@@ -1185,7 +1185,7 @@ compact-prev.md (backup)
 cat ~/.claude/settings.json | grep -A5 "hooks"
 python3 ~/.claude/scripts/compact-monitor.py <<< '{}'
 ```
-Vérifier `AUTO_COMPACT: enabled` avec `/compact status`. Vérifier si `.compact-session` existe.
+Vérifier `AUTO_COMPACT: enabled` avec `/cm status`. Vérifier si `.compact-session` existe.
 
 ### Le snapshot n'est pas rechargé
 
@@ -1201,7 +1201,7 @@ Vérifier le format exact : tirets longs `—`, indentation `⤷`, `~/.claude/co
 
 ### AUTO_COMPACT_GEN >= 2
 
-Faire `/compact` (manuel) pour remettre `AUTO_COMPACT_GEN` à 0.
+Faire `/cm` (manuel) pour remettre `AUTO_COMPACT_GEN` à 0.
 
 ---
 
