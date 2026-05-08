@@ -57,31 +57,31 @@ Claude Code has a limited context window. When a session grows long, important i
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                     Claude Code Session                      │
-│                                                              │
-│  UserPromptSubmit ──► compact-monitor.py (Python hook)       │
-│                              │                               │
-│                    ┌─────────┴──────────┐                    │
-│                    │                    │                    │
-│              First message         Context ≥ 65%             │
-│                    │                    │                    │
-│              Inject 📋            Inject ⚡                  │
-│            (snapshot)          (compact signal)              │
-│                    │                    │                    │
-│                    └─────────┬──────────┘                    │
-│                              │                               │
-│                    Claude receives the signal                │
-│                              │                               │
-│                    compact-manager skill                     │
-│                    ┌─────────────────────┐                   │
-│                    │ Filters conversation │                   │
-│                    │ Generates snapshot   │                   │
-│                    │ Saves files          │                   │
-│                    └─────────────────────┘                   │
-│                              │                               │
-│                    .claude/compact-latest.md                 │
-│                    .claude/compact-prev.md (backup)          │
-│                    .claude/compact-prefs.md (config)         │
+│                     Claude Code Session                     │
+│                                                             │
+│  UserPromptSubmit ──► compact-monitor.py (Python hook)      │
+│                              │                              │
+│                    ┌─────────┴──────────┐                   │
+│                    │                    │                   │
+│              First message         Context ≥ 65%            │
+│                    │                    │                   │
+│              Inject 📋            Inject ⚡                │
+│            (snapshot)          (compact signal)             │
+│                    │                    │                   │
+│                    └─────────┬──────────┘                   │
+│                              │                              │
+│                    Claude receives the signal               │
+│                              │                              │
+│                    compact-manager skill                    │
+│                    ┌─────────────────────┐                  │
+│                    │ Filters conversation │                 │
+│                    │ Generates snapshot   │                 │
+│                    │ Saves files          │                 │
+│                    └─────────────────────┘                  │
+│                              │                              │
+│                    .claude/compact-latest.md                │
+│                    .claude/compact-prev.md (backup)         │
+│                    .claude/compact-prefs.md (config)        │
 └─────────────────────────────────────────────────────────────┘
 ```
 
